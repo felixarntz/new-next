@@ -1,9 +1,9 @@
-const QUICK_REFERENCE_RE = /^## Quick Reference\n[\s\S]*?^---\n\n?/m;
-const ULTRACITE_FIX_RE = /\b(?:bun x|bunx|pnpm dlx) ultracite fix/g;
-const ULTRACITE_HEADER_RE = /^# Ultracite Code Standards$/m;
-const TOP_LEVEL_HEADER_RE = /^# .+$/m;
-const HORIZONTAL_RULE_RE = /^---$/m;
-const MARKDOWN_BLOCK_SEPARATOR_RE = /\n{2,}/;
+const QUICK_REFERENCE_RE = /^## Quick Reference\n[\s\S]*?^---\n\n?/mu;
+const ULTRACITE_FIX_RE = /\b(?:bun x|bunx|pnpm dlx) ultracite fix/gu;
+const ULTRACITE_HEADER_RE = /^# Ultracite Code Standards$/mu;
+const TOP_LEVEL_HEADER_RE = /^# .+$/mu;
+const HORIZONTAL_RULE_RE = /^---$/mu;
+const MARKDOWN_BLOCK_SEPARATOR_RE = /\n{2,}/u;
 
 export function removeQuickReferenceSection(content: string): string {
   return content.replace(QUICK_REFERENCE_RE, "");

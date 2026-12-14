@@ -1,6 +1,6 @@
 name: Question
 description: Ask a question about using the `new-next` project.
-labels: ['question']
+labels: [ "question" ]
 body:
   - type: markdown
     attributes:

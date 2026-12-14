@@ -62,7 +62,7 @@ const FELIXARNTZ_BIOME_PLUGIN_PATH =
   "./node_modules/@felixarntz/biome/rules/all.grit";
 const FELIXARNTZ_BIOME_TYPES = "@felixarntz/biome/object-hasown";
 const PNPM_BUILD_POLICY_PACKAGES = ["sharp", "unrs-resolver"] as const;
-const PNPM_USER_AGENT_VERSION_RE = /\bpnpm\/(\d+)/;
+const PNPM_USER_AGENT_VERSION_RE = /\bpnpm\/(?<major>\d+)/u;
 
 function pushUnique(opts: { items: string[]; value: string }): void {
   if (!opts.items.includes(opts.value)) {
@@ -72,7 +72,8 @@ function pushUnique(opts: { items: string[]; value: string }): void {
 
 function getPnpmMajorVersion(): number | null {
   const userAgent = process.env.npm_config_user_agent ?? "";
-  const versionFromUserAgent = userAgent.match(PNPM_USER_AGENT_VERSION_RE)?.[1];
+  const versionFromUserAgent = userAgent.match(PNPM_USER_AGENT_VERSION_RE)
+    ?.groups?.major;
   if (versionFromUserAgent) {
     return Number.parseInt(versionFromUserAgent, 10);
   }
