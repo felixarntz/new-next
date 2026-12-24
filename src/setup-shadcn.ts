@@ -1,7 +1,7 @@
 import { logger, readTextFile, writeTextFile } from "@felixarntz/cli-utils";
 import { getShadcnGuidelinesContent } from "./assets/shadcn-guidelines.js";
 import type { SetupOptions } from "./types.js";
-import { prependBeforeUltraciteHeader } from "./utils/agents-md.js";
+import { prependBeforeUltraciteRules } from "./utils/agents-md.js";
 import { exec } from "./utils/exec.js";
 import { getPackageManagerConfig } from "./utils/package-manager.js";
 
@@ -39,7 +39,7 @@ export async function setupShadcn(opts: SetupOptions): Promise<void> {
 
   logger.info("Updating AGENTS.md for shadcn...");
   let agentsMd = await readTextFile("AGENTS.md");
-  agentsMd = prependBeforeUltraciteHeader({
+  agentsMd = prependBeforeUltraciteRules({
     content: agentsMd,
     prepend: getShadcnGuidelinesContent(opts),
   });

@@ -8,12 +8,7 @@ import {
 } from "@felixarntz/cli-utils";
 import { getWorkflowCommandsContent } from "./assets/workflow-commands.js";
 import type { SetupOptions } from "./types.js";
-import {
-  condenseUltraciteCodeStandardsSection,
-  prependBeforeUltraciteHeader,
-  removeQuickReferenceSection,
-  replaceUltraciteFixCommand,
-} from "./utils/agents-md.js";
+import { prependBeforeUltraciteRules } from "./utils/agents-md.js";
 import { exec } from "./utils/exec.js";
 import { getPackageManagerConfig } from "./utils/package-manager.js";
 
@@ -265,13 +260,7 @@ export async function setupFoundation(opts: SetupOptions): Promise<void> {
 
   logger.info("Updating AGENTS.md...");
   let agentsMd = await readTextFile("AGENTS.md");
-  agentsMd = removeQuickReferenceSection(agentsMd);
-  agentsMd = condenseUltraciteCodeStandardsSection(agentsMd);
-  agentsMd = replaceUltraciteFixCommand({
-    content: agentsMd,
-    fixCommand: packageManager.fixCommand,
-  });
-  agentsMd = prependBeforeUltraciteHeader({
+  agentsMd = prependBeforeUltraciteRules({
     content: agentsMd,
     prepend: getWorkflowCommandsContent(opts),
   });

@@ -1,7 +1,7 @@
 import { logger, readTextFile, writeTextFile } from "@felixarntz/cli-utils";
 import { getAiSdkGuidelinesContent } from "./assets/ai-sdk-guidelines.js";
 import type { SetupOptions } from "./types.js";
-import { prependBeforeUltraciteHeader } from "./utils/agents-md.js";
+import { prependBeforeUltraciteRules } from "./utils/agents-md.js";
 import { exec } from "./utils/exec.js";
 import { getPackageManagerConfig } from "./utils/package-manager.js";
 
@@ -19,7 +19,7 @@ export async function setupAiSdk(opts: SetupOptions): Promise<void> {
 
   logger.info("Updating AGENTS.md for AI SDK...");
   let agentsMd = await readTextFile("AGENTS.md");
-  agentsMd = prependBeforeUltraciteHeader({
+  agentsMd = prependBeforeUltraciteRules({
     content: agentsMd,
     prepend: getAiSdkGuidelinesContent(),
   });
